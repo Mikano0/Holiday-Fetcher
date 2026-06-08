@@ -1,0 +1,45 @@
+palette.css{
+    --primary-color: #111844;
+    --secondary-color: ##4B5694;
+    --third-color: ##7288AE;
+    --background-color: ##EAE0CF;
+    --white-color: #FFFFFF;
+}
+
+body{
+    margin: 0;
+    background-color: #EAE0CF;
+    color: #111844;
+}
+
+.header{
+    background-color: #111844;
+
+    color: #FFFFFF;
+    text-align: center;
+
+    padding: 10px;
+    width: 100%;
+}
+
+.footer{
+    background-color: #111844;
+    color: #FFFFFF;
+    text-align: center;
+
+    padding: 10px;
+
+    width: 100%;
+
+    bottom: 0;
+    position: fixed;
+}
+.container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
