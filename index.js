@@ -22,20 +22,38 @@ app.use((req, res, next) => {
 const API_KEY = process.env.API_KEY;
 console.log(API_KEY);
 
-app.get("/", async (req, res) => {
+
+
+app.get("/", (req, res) =>{
+    res.render("index.ejs",{
+        content: null,
+        country: "",
+        year: "",
+        month: "",
+        day: "",
+    });
+});
+
+
+app.post("/", async (req, res) => {
     try{
         const result = await axios.get(API_URL, {
         params: {
             api_key: API_KEY,
-            country: "US",
-            year: "2026",
-            month: "12",
-            day: "25",
+            country: req.body.country,
+            year: req.body.year,
+            month: req.body.month,
+            day: req.body.day,
         }
     })
     const data = result.data;
     res.render("index.ejs", {
         content: data,
+        country: req.body.country,
+        year: req.body.year,
+        month: req.body.month,
+        day: req.body.day,
+        
     });
     } catch (error){
         console.log(error.response.data);

@@ -1,13 +1,73 @@
 <%- include('partials/header') -%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
 
-<% if (locals.content){ %>
+
+<% if (content && content.length > 0){ %>
     <div class="container">
         <div class="content">
-            <p><%= content[0].name %></p>
+            <p>Today is celebrated as: <%= content[0].name %></p>
+            <p>Local name: <%= content[0].name_local %> </p>
+            <p>Location: <%= content[0].location %></p>
+            <p>Type of holiday: <%= content[0].type %></p>
+            <p>Full date: <%= content[0].date %></p>
+            <p>The day of the Holiday: <%= content[0].week_day %></p>
+        </div>
+    </div>
+<% } else { %>
+    <div class="container">
+        <div class="content"> 
+            <% if (country.length && year.length && month.length && day.length > 0){ %>
+                <p> No holidays found for the <%= country %> and <%= year %>-<%= month %>-<%= day %>. Please try and select a different combination</p>
+           <% } else{ %>
+                <p> Please fill in all fields.</p>
+            <% } %>
         </div>
     </div>
 <% } %>
 
 
 
+
+    <form action="/" method="POST">
+        <div class="container">
+        <label for="country" >Country</label>
+        <input type="text" name="country" id="country" placeholder="Enter country code (e.g. US,)" required >
+
+        <label for="year">Year</label>
+        <input type="text" name="year" id="year" placeholder="Enter year (e.g 2020, 1960)" required>
+
+
+        <label for="month">Month</label>
+        <select id="month" name="month" required>
+            <% for (let i = 1; i <= 12; i++) { %>
+                <option value="<%= i %>"><%= i %></option>
+            <% } %>
+        </select>
+
+        <label for="day">Day </label>
+            <select id="day" name="day" required>
+                <% for (let i = 1; i <= 31; i++) { %>
+                    <option value="<%= i %>"><%= i %></option>
+                <% } %>
+            </select>
+
+            <button type="submit" class="button">Submit</button>
+        </div>
+    </form>
+
+
+</body>
+</html>
+
+
+
+
+<script src="/js/index.js"></script>
 <%- include('partials/footer') -%>
